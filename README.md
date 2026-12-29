@@ -4,12 +4,15 @@
 サーボでスマホを往復回転させ、歩数を稼ぐ
 ```mermaid
 flowchart LR
+  PWR["外部5V電源 (推奨)"]
+
   subgraph MCU["ESP32"]
+    direction TB
+    VIN["5V / VIN"]
+    G25["GPIO 25 (RELAY_ON=LOW)"]
     G18["GPIO 18 (PWM)"]
     G19["GPIO 19 (INPUT_PULLUP)"]
-    G25["GPIO 25 (RELAY_ON=LOW)"]
     GND["GND"]
-    VIN["5V / VIN"]
   end
 
   subgraph BTN["停止・再開ボタン"]
@@ -17,35 +20,37 @@ flowchart LR
   end
 
   subgraph RELAY["1chリレーモジュール (LOWトリガ)"]
+    direction TB
+    COM["COM"]
+    NO["NO"]
     IN["IN"]
     VCC_R["VCC"]
     GND_R["GND"]
-    COM["COM"]
-    NO["NO"]
   end
 
   subgraph SERVO["サーボモーター"]
-    SIG["信号線 (黄/白)"]
+    direction TB
     VCC_S["電源線 (赤)"]
+    SIG["信号線 (黄/白)"]
     GND_S["GND (茶/黒)"]
   end
 
-  PWR["外部5V電源 (推奨)"]
+  GND_BUS(("共通GND"))
 
+  PWR --> VIN
+  PWR --> COM
+  VIN --> VCC_R
+  G25 --> IN
+  NO --> VCC_S
   G18 --> SIG
   G19 --- SW
-  SW --- GND
-  G25 --> IN
 
-  PWR --> COM
-  NO --> VCC_S
-  PWR --> VIN
-  GND --- GND_R
-  GND --- GND_S
-  PWR --- GND_S
-  VIN --- VCC_R
+  SW --- GND_BUS
+  GND --- GND_BUS
+  GND_R --- GND_BUS
+  GND_S --- GND_BUS
+  PWR --- GND_BUS
 ```
-
 ## todo
 - [ ] 配線をし動かしてみる
 - [ ] スマホとサーボの固定や基本的なパーツをモデリング・動作テスト
