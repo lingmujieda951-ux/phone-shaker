@@ -33,7 +33,7 @@
   
   ※配線など、詳細な使用方法は、このバージョンのreadmeを参照してください。
 
-  ![動作している映像のgif](./images/servo.gif)
+  ![動作している映像のgif](./image/image.gif)
 </details>
 
 ## 機能(予定)
